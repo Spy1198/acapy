@@ -82,13 +82,15 @@ class TestCredentialIssuancePurpose(IsolatedAsyncioTestCase):
         proof_purpose = CredentialIssuancePurpose()
         issuer = TEST_VC_DOCUMENT_SIGNED_ED25519["issuer"]
 
-        with mock.patch.object(AssertionProofPurpose, "validate") as validate_mock:
+        with mock.patch.object(
+            AssertionProofPurpose, "validate", autospec=True
+        ) as validate_mock:
             validate_mock.return_value = PurposeResult(
                 valid=True, controller={"id": f"{issuer}?versionId=1-abc"}
             )
             document = TEST_VC_DOCUMENT_SIGNED_ED25519.copy()
             proof = document.pop("proof")
-            result = proof_purpose.validate(
+            result = await proof_purpose.validate(
                 proof=proof,
                 document=document,
                 suite=mock.MagicMock(),
