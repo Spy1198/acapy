@@ -984,7 +984,13 @@ class BaseConnectionManager:
                             )
                     else:
                         connection = await self.resolve_inbound_connection(receipt)
-                        if connection:
+                        # A multi-use invitation is not the final connection: the
+                        # request being handled will create a separate record.
+                        if (
+                            connection
+                            and ConnRecord.State.get(connection.state)
+                            is not ConnRecord.State.INVITATION
+                        ):
                             cache_val = {
                                 "id": connection.connection_id,
                                 "sender_did": receipt.sender_did,

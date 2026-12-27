@@ -751,6 +751,46 @@ class TestBaseConnectionManager(IsolatedAsyncioTestCase):
             conn_rec = await self.manager.find_inbound_connection(receipt)
             assert conn_rec
 
+    async def test_find_inbound_connection_multi_use_invitation(self):
+        """Messages must reach the new connection, not the reusable invitation."""
+        async with self.profile.session() as session:
+            invitation = ConnRecord(
+                invitation_key=self.verkey,
+                invitation_msg_id=self.test_pthid,
+                invitation_mode=ConnRecord.INVITATION_MODE_MULTI,
+                their_role=ConnRecord.Role.REQUESTER.rfc23,
+                state=ConnRecord.State.INVITATION.rfc160,
+            )
+            await invitation.save(session)
+
+        # The request arrives before the sender's key is known
+        request_receipt = MessageReceipt(
+            sender_verkey=self.test_target_verkey,
+            recipient_verkey=self.verkey,
+            parent_thread_id=self.test_pthid,
+        )
+        found = await self.manager.find_inbound_connection(request_receipt)
+        assert found.connection_id == invitation.connection_id
+
+        # Handling it creates a separate connection
+        await self.manager.add_key_for_did(self.test_target_did, self.test_target_verkey)
+        async with self.profile.session() as session:
+            connection = ConnRecord(
+                my_did=self.did,
+                their_did=self.test_target_did,
+                their_role=ConnRecord.Role.REQUESTER.rfc23,
+                state=ConnRecord.State.COMPLETED.rfc160,
+            )
+            await connection.save(session)
+
+        for _ in range(2):  # resolved, then from cache
+            receipt = MessageReceipt(
+                sender_verkey=self.test_target_verkey, recipient_verkey=self.verkey
+            )
+            found = await self.manager.find_inbound_connection(receipt)
+            assert found.connection_id == connection.connection_id
+            assert receipt.sender_did == self.test_target_did
+
     async def test_resolve_inbound_connection(self):
         receipt = MessageReceipt(
             sender_verkey=self.test_verkey,

@@ -5,9 +5,11 @@ from typing import TYPE_CHECKING, List
 from pyld import jsonld
 from pyld.jsonld import JsonLdProcessor
 
+from ....resolver.did_resolver import did_url_without_version_options
 from ..constants import CREDENTIALS_ISSUER_URL
 from ..document_loader import DocumentLoaderMethod
 from ..error import LinkedDataProofException
+from ..pyld_util import run_sync
 from ..validation_result import PurposeResult
 from .assertion_proof_purpose import AssertionProofPurpose
 
@@ -19,7 +21,7 @@ if TYPE_CHECKING:
 class CredentialIssuancePurpose(AssertionProofPurpose):
     """Credential Issuance proof purpose."""
 
-    def validate(
+    async def validate(
         self,
         *,
         proof: dict,
@@ -30,7 +32,7 @@ class CredentialIssuancePurpose(AssertionProofPurpose):
     ) -> PurposeResult:
         """Validate if the issuer matches the controller of the verification method."""
         try:
-            result = super().validate(
+            result = await super().validate(
                 proof=proof,
                 document=document,
                 suite=suite,
@@ -45,7 +47,8 @@ class CredentialIssuancePurpose(AssertionProofPurpose):
             # FIXME: Other implementations don't expand, but
             # if we don't expand we can't get the property using
             # the full CREDENTIALS_ISSUER_URL.
-            [expanded] = jsonld.expand(
+            [expanded] = await run_sync(
+                jsonld.expand,
                 document,
                 {
                     "documentLoader": document_loader,
@@ -62,7 +65,12 @@ class CredentialIssuancePurpose(AssertionProofPurpose):
             controller_id = result.controller.get("id")
             issuer_id = issuer[0].get("@id")
 
-            if controller_id != issuer_id:
+            # Version selectors identify a historical document. They are not part of
+            # the issuer or controller identity, so a plain issuer still matches a
+            # controller rewritten with the version query used to load that key.
+            if did_url_without_version_options(
+                controller_id
+            ) != did_url_without_version_options(issuer_id):
                 raise LinkedDataProofException(
                     "Credential issuer must match the verification method controller."
                 )

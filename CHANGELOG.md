@@ -7,6 +7,36 @@
 > remain at `ghcr.io/openwallet-foundation/acapy-agent`. Links in the entries for
 > 1.8.0 and earlier use the former GitHub organization and are redirected by GitHub.
 
+## 1.9.0
+
+### UNRELEASED
+
+`nest-asyncio` has been removed. PyLD operations now execute on a dedicated
+worker thread pool via `acapy_agent.vc.ld_proofs.pyld_util.run_sync`, and PyLD
+is no longer limited to a single worker thread. Across the code base, HTTP
+requests are now performed asynchronously, except for the simple one-off CLI
+procedure to fetch a remote configuration. `requests` was removed as a
+dependency.
+
+### 1.9.0 Breaking Changes
+
+- Several previously synchronous helpers and overridable methods are now
+  `async` coroutines and must be awaited by callers and plugins (such as
+  `issue_credential` and `present_proof` in `acapy-plugins`):
+  - `acapy_agent.utils.tracing.trace_event`
+  - `acapy_agent.messaging.jsonld.create_verify_data.create_verify_data`
+  - `acapy_agent.protocols.present_proof.dif.pres_exch_handler.DIFPresExchHandler.create_vcrecord`
+  - `acapy_agent.vc.ld_proofs.check.get_properties_without_context` and `diff_dict_keys`
+  - `acapy_agent.vc.ld_proofs.document_loader.DocumentLoader._load_http_document`
+  - `acapy_agent.vc.ld_proofs.document_downloader.StaticCacheJsonLdDownloader.load` and `AsyncJsonLdDocumentDownloader.download`
+  - `acapy_agent.vc.ld_proofs.purposes.ProofPurpose.validate` (and subclasses)
+  - `acapy_agent.vc.ld_proofs.suites.LinkedDataProof._get_verification_method` and `LinkedDataSignature._create_verify_data`, `_canonize_proof`, and `_canonize`
+- Direct PyLD calls using ACA-Py's `DocumentLoader` must not be invoked on the
+  running event-loop thread. Wrap PyLD calls in
+  `await acapy_agent.vc.ld_proofs.pyld_util.run_sync(...)`.
+- `nest-asyncio` and `requests` are no longer installed as dependencies of
+  `acapy-agent`.
+
 ## 1.8.0
 
 ### November 27, 2026
