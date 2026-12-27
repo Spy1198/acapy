@@ -79,7 +79,7 @@ def fetch_remote_config(url: str, timeout: int = 30) -> str:
         request = Request(url, method="GET")
         with urlopen(request, timeout=timeout) as response:
             text = response.read().decode("utf-8")
-    except (HTTPError, URLError) as e:
+    except (HTTPError, URLError, TimeoutError) as e:
         raise ArgsParseError(
             f"Failed to fetch remote configuration from {url}: {e}"
         ) from e

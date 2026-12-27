@@ -3361,4 +3361,4 @@ sqlcipher = ["sqlcipher3-binary"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "dbf80866a65e02dd34c21911c02e0f55f360591f438ad00fd07b20bd75fc21b8"
+content-hash = "76502fe6780f519d0656881114ac1070171558d038c3746990f653b3a6224980"

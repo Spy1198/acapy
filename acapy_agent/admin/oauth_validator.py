@@ -72,7 +72,6 @@ class OAuthTokenValidator:
                     sock_connect=connect_timeout,
                     sock_read=self.http_timeout,
                 ),
-                trust_env=True,
             )
         return self._session
 

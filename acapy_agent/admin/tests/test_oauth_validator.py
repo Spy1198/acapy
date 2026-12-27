@@ -129,7 +129,7 @@ class TestValidatorConfig(IsolatedAsyncioTestCase):
         assert session.timeout.connect == 3
         assert session.timeout.sock_connect == 3
         assert session.timeout.sock_read == 3
-        assert session._trust_env is True
+        assert session._trust_env is False
         await validator.close()
 
 

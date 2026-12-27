@@ -908,6 +908,15 @@ class TestArgParse(TestCase):
                 argparse.fetch_remote_config("https://example.com/config.yml")
             assert "Failed to fetch" in str(context.exception)
 
+    def test_fetch_remote_config_timeout_error(self):
+        """Test remote config when body read raises TimeoutError."""
+        mock_cm = _mock_urlopen_response(b"")
+        mock_cm.__enter__.return_value.read.side_effect = TimeoutError("read timed out")
+        with mock.patch.object(argparse, "urlopen", return_value=mock_cm):
+            with self.assertRaises(argparse.ArgsParseError) as context:
+                argparse.fetch_remote_config("https://example.com/config.yml")
+            assert "Failed to fetch" in str(context.exception)
+
     def test_fetch_remote_config_file_write_error(self):
         """Test remote config with file write failure."""
         with mock.patch.object(
