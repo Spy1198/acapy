@@ -8,6 +8,7 @@ import threading
 from collections.abc import MutableMapping
 
 import pyld.jsonld
+import pyld.resolved_context
 
 
 class ThreadSafeLRUCache(MutableMapping):
@@ -65,8 +66,20 @@ class ThreadSafeLRUCache(MutableMapping):
             self._cache.clear()
 
 
+def _wrap_resolved_context_entry(entry):
+    if isinstance(entry, pyld.resolved_context.ResolvedContext):
+        if not isinstance(entry.cache, ThreadSafeLRUCache):
+            entry.cache = ThreadSafeLRUCache(entry.cache)
+    elif isinstance(entry, dict):
+        for val in list(entry.values()):
+            _wrap_resolved_context_entry(val)
+    elif isinstance(entry, list):
+        for val in entry:
+            _wrap_resolved_context_entry(val)
+
+
 def apply_pyld_monkeypatch():
-    """Apply thread-safe proxies to PyLD's module-level global caches."""
+    """Apply thread-safe proxies to PyLD's shared caches."""
     if not isinstance(pyld.jsonld._resolved_context_cache, ThreadSafeLRUCache):
         pyld.jsonld._resolved_context_cache = ThreadSafeLRUCache(
             pyld.jsonld._resolved_context_cache
@@ -75,3 +88,19 @@ def apply_pyld_monkeypatch():
         pyld.jsonld._inverse_context_cache = ThreadSafeLRUCache(
             pyld.jsonld._inverse_context_cache
         )
+
+    orig_init = pyld.resolved_context.ResolvedContext.__init__
+    if not getattr(orig_init, "_acapy_threadsafe", False):
+
+        def _threadsafe_init(self, document):
+            orig_init(self, document)
+            if not isinstance(self.cache, ThreadSafeLRUCache):
+                self.cache = ThreadSafeLRUCache(self.cache)
+
+        _threadsafe_init._acapy_threadsafe = True
+        pyld.resolved_context.ResolvedContext.__init__ = _threadsafe_init
+
+    for key in list(pyld.jsonld._resolved_context_cache):
+        entry = pyld.jsonld._resolved_context_cache.get(key)
+        if entry is not None:
+            _wrap_resolved_context_entry(entry)
