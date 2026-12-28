@@ -67,6 +67,9 @@ def dictConfig(config, new_file_path=None):
     """Custom dictConfig, https://github.com/python/cpython/blob/main/Lib/logging/config.py."""
     if new_file_path:
         config["handlers"]["rotating_file"]["filename"] = f"{new_file_path}"
+    # Keep loggers created before configuration enabled, as is done for ini configs,
+    # unless the config explicitly says otherwise
+    config.setdefault("disable_existing_loggers", False)
     dictConfigClass(config).configure()
 
 
