@@ -1,3 +1,4 @@
+import logging
 from io import BufferedReader, TextIOWrapper
 from tempfile import NamedTemporaryFile
 from unittest import IsolatedAsyncioTestCase, mock
@@ -10,6 +11,20 @@ class TestLoggingConfigurator(IsolatedAsyncioTestCase):
     transport_arg_value = "transport"
     host_arg_value = "host"
     port_arg_value = "port"
+
+    def setUp(self):
+        """Restore the root logger afterwards, as some tests configure it for real."""
+        root = logging.getLogger()
+        handlers, level = root.handlers[:], root.level
+
+        def restore():
+            for handler in root.handlers:
+                if handler not in handlers:
+                    handler.close()
+            root.handlers[:] = handlers
+            root.setLevel(level)
+
+        self.addCleanup(restore)
 
     @mock.patch.object(test_module, "load_resource", autospec=True)
     @mock.patch.object(test_module, "fileConfig", autospec=True)
@@ -84,6 +99,24 @@ class TestLoggingConfigurator(IsolatedAsyncioTestCase):
                 log_file="test.log",
                 multitenant=True,
             )
+
+    def test_dict_config_keeps_existing_loggers_enabled(self):
+        logger = logging.getLogger(f"{__name__}.existing")
+        self.addCleanup(setattr, logger, "disabled", False)
+
+        test_module.dictConfig({"version": 1})
+
+        assert not logger.disabled
+
+    @mock.patch.object(test_module, "dictConfigClass", autospec=True)
+    def test_dict_config_respects_explicit_disable_existing_loggers(
+        self, mock_dict_config_class
+    ):
+        test_module.dictConfig({"version": 1, "disable_existing_loggers": True})
+
+        mock_dict_config_class.assert_called_once_with(
+            {"version": 1, "disable_existing_loggers": True}
+        )
 
     def test_banner_did(self):
         mock_http = mock.MagicMock(scheme="http", host="1.2.3.4", port=8081)
