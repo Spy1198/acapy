@@ -2487,49 +2487,43 @@ typing-extensions = ">=4.14.1"
 
 [[package]]
 name = "pydevd"
-version = "3.5.0"
+version = "4.0.0"
 description = "PyDev.Debugger (used in PyDev, PyCharm and VSCode Python)"
 optional = false
-python-versions = "*"
+python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "pydevd-3.5.0-cp310-cp310-macosx_14_0_universal2.whl", hash = "sha256:d8b1c5062fad2d0adbda415caf639716cfb34aee8de6315890ab4a86b94b75e5"},
-    {file = "pydevd-3.5.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:d3dff20b5405f426840037cc9dc6bff94bf7a85cf846d92f1399a67c50a043a0"},
-    {file = "pydevd-3.5.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:300fbe3a4db16e75a9de3fe6d01dc4d50b55f0040633c498835e132617fd9d4e"},
-    {file = "pydevd-3.5.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:ca23a162056ec7cba462071fccfe426abf245be69eb96425d6718323bb67d714"},
-    {file = "pydevd-3.5.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:b003cbe779a1a7238f469591505550458272d6aa2c35b2a6de31618e1ce201a9"},
-    {file = "pydevd-3.5.0-cp310-cp310-win_amd64.whl", hash = "sha256:764e0cefc9efc69b6c957c5e522906aa9596d144238d8ea845130496f71b0f2b"},
-    {file = "pydevd-3.5.0-cp311-cp311-macosx_14_0_universal2.whl", hash = "sha256:308df9851eb982ea6c9b75c2e7d514a6cdfc1826b5a6bdb7a403d1c345dec39f"},
-    {file = "pydevd-3.5.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:9c9c19abef7b6b5f94af9bd0a15c8d9eed838c085bbee0285ffd51fc7ae24ee8"},
-    {file = "pydevd-3.5.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:dac4bcc11fd7560b2f63a498d1d9d96741f3e3867ff3032dd2b39eb14c5bcea6"},
-    {file = "pydevd-3.5.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:e625a920dbd8c91d9f6c6f389fc79dff6b9a8fb3c0f49cf2dc73e84e96a8ea73"},
-    {file = "pydevd-3.5.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:cbd3cebac0b8b1136f1e943852b8d41248a49d9dc1b4633f17901bdf808a7444"},
-    {file = "pydevd-3.5.0-cp311-cp311-win_amd64.whl", hash = "sha256:71d22dea6e06480ec7dbbb0beaebd69ffb371b8467abb15fc09f4b9890338e4c"},
-    {file = "pydevd-3.5.0-cp312-cp312-macosx_14_0_universal2.whl", hash = "sha256:aae4e816c75ecde770d44b383b07b40936c93afe7f1857335f05c55e73e27631"},
-    {file = "pydevd-3.5.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:c2fddbcac62c8266db3dd9cb69d13f4dcbac476b281f4000b4e8bec195e80d1d"},
-    {file = "pydevd-3.5.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:736aacbfba8468e121f77ecc2b16ac4489d5175c832ba0133eb006bc21367c9a"},
-    {file = "pydevd-3.5.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:6c53fcceb15446adb72c5b1fb84b4908fa2625ca27c86f180cffafa99cffa98d"},
-    {file = "pydevd-3.5.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:fe3da53c40015e4913654979eaf2b2d0b23e6181edac7478ba8ad681907c26bc"},
-    {file = "pydevd-3.5.0-cp312-cp312-win_amd64.whl", hash = "sha256:7bf839e725e43c0cc4a069a5a2adf9917229e3e5b7c4f33da7c375810e3705ca"},
-    {file = "pydevd-3.5.0-cp313-cp313-macosx_14_0_universal2.whl", hash = "sha256:cbb130f3ee344a1ac6a7517edaf2cfa0b7de27809d3e88a652ba491153f64aea"},
-    {file = "pydevd-3.5.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:e973c3f263401fdbbbb21acb2c2238d65bb8294aed924e222bbd1eaa561acba1"},
-    {file = "pydevd-3.5.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e52b9ea99e2841f34120a6a42977072d904829cacf2b77ff0e4d076dcbc32568"},
-    {file = "pydevd-3.5.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:d28b93e1837f5e2f3409bf9907c8a2fa1340cdde9e2f07dadc48dba0fd2db7e0"},
-    {file = "pydevd-3.5.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:0729925ac1cebf5de00bdebfdb21e9b433734b0f6f3f0f4ba69a1abe250578dc"},
-    {file = "pydevd-3.5.0-cp313-cp313-win_amd64.whl", hash = "sha256:bb5c289254fd5abf87c30da57ce275655e251fef68a99aec6579c360b1407dc9"},
-    {file = "pydevd-3.5.0-cp38-cp38-macosx_14_0_universal2.whl", hash = "sha256:954e435dc10f6d5147c6cecd9c86a27f682826fde0177856a6dbec0e3b7e96bc"},
-    {file = "pydevd-3.5.0-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:00781d4d7b83d23db774135b92d3ba469b4624d520cc0fd5d9115ad90772367a"},
-    {file = "pydevd-3.5.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:0b93710ddaeb6b9de98af56d0b6c6626913e5b70a5605dd11f4704dce6fb26f3"},
-    {file = "pydevd-3.5.0-cp38-cp38-musllinux_1_2_aarch64.whl", hash = "sha256:6b05de49b973b9acc908dab8ff58363f3ca93a0b6f50d023d9edbdd61ef9a7f0"},
-    {file = "pydevd-3.5.0-cp38-cp38-musllinux_1_2_x86_64.whl", hash = "sha256:07076f5c39d371ced9ed4cfb9001b8de8eba139af90c4bba3e37bb010cf085f0"},
-    {file = "pydevd-3.5.0-cp38-cp38-win_amd64.whl", hash = "sha256:266b660b84d7ab00b3b7765566759f9a5f0fd32bdfd3e4ccfd84f20667fbc929"},
-    {file = "pydevd-3.5.0-cp39-cp39-macosx_14_0_universal2.whl", hash = "sha256:15ff6584562c95a999c18102397dbe2f4ac7d0cc203114e389542b22e042509c"},
-    {file = "pydevd-3.5.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:ee50866b85398dc2368b1bdf3ffd4a99a3f7c3ee715f099daa716f625758fea3"},
-    {file = "pydevd-3.5.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:9e8ea479646281827aa94fdcc1c3e24148aa5015086571b4b2dc287dfde6c15c"},
-    {file = "pydevd-3.5.0-cp39-cp39-musllinux_1_2_aarch64.whl", hash = "sha256:a499a9142ecf7fef3e7132fbf28452b6c48cd42d81ab7960df57d26678e52e2e"},
-    {file = "pydevd-3.5.0-cp39-cp39-musllinux_1_2_x86_64.whl", hash = "sha256:ce7bd310da5a9d7b95028c669bc29e85bf2b3f0c883c562f57906e94412810cb"},
-    {file = "pydevd-3.5.0-cp39-cp39-win_amd64.whl", hash = "sha256:7551514ff16fc4db3c7183a01e262730944b4b0952b1106721048234774c594e"},
-    {file = "pydevd-3.5.0.tar.gz", hash = "sha256:2f0ef00281d6082a501cc3591fbb2e3ad32939007ebbe978f7c0cbfd95b71399"},
+    {file = "pydevd-4.0.0-cp311-cp311-macosx_14_0_universal2.whl", hash = "sha256:12ee66770a18a9d1acbe3518dc15cc18538e541a5afc0bb861cab1c258267ccf"},
+    {file = "pydevd-4.0.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4338ca53cd7e926c522bcf4817409d47f580b50e7f1fac55e69fce24e525710c"},
+    {file = "pydevd-4.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:478f7579c4127f0f8f0f2623f58ba54a749ec3278cb087347363181d9f04d062"},
+    {file = "pydevd-4.0.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:8259a724ca3ca9ccaa62d4f028c687fddabc79fbb6c72f46b25021f7a4d5af6f"},
+    {file = "pydevd-4.0.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:ab10cc66540790d9d4fd5b4acb94861b1313bce38e14d46ffe0ccccb87a072da"},
+    {file = "pydevd-4.0.0-cp311-cp311-win_amd64.whl", hash = "sha256:f4bb79fb8176b4357d67e321b1eabbdccc70139e15fe71d31ac8d021fc6eaadf"},
+    {file = "pydevd-4.0.0-cp312-cp312-macosx_14_0_universal2.whl", hash = "sha256:97b4e5526f4e9098935b51e9d6c5f32411cdf2f9212694d4217b66428925fe8e"},
+    {file = "pydevd-4.0.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:e0824ba2e68ce471397d58edceea299dfb0d2641fd1d1daefa5ead92b7e432a4"},
+    {file = "pydevd-4.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8c5e152abbcb59147ed9420e477f56e91015ee629335e02c37184ea80538b7d4"},
+    {file = "pydevd-4.0.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:7720494f1867296a9478d4ac5803a73f8582e0286084b12421177fb977226db8"},
+    {file = "pydevd-4.0.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:b4382803451cab82f47f33ce199bb9b9e8dfb98c71db8a7495198ea0a98ad50d"},
+    {file = "pydevd-4.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:1ef9ca0ec580b01ede4598ffaab48a186673ad0761575fcb2b5c899b7437f8a7"},
+    {file = "pydevd-4.0.0-cp313-cp313-macosx_14_0_universal2.whl", hash = "sha256:39204bcb90fa085e354bde8a95e0eddc3e4e56d7209fb308bf923ae9dcd239b2"},
+    {file = "pydevd-4.0.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:53acc22209d5801b0847138a91b76b6f861a96e5336d7e1310d478a44ead37f9"},
+    {file = "pydevd-4.0.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:29d55aab6887665c31ff3f55a84d2604c52f26b6a5f9c04d0267953ffd8d5857"},
+    {file = "pydevd-4.0.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:b068a704bfe950ca1eb8b6b1b1f9ff8d79cbeb70368ada871aac75857d7859cc"},
+    {file = "pydevd-4.0.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:468f46773c64bf33767621561e35873b1ea6fda2fa50f520c22e851be8eeb06d"},
+    {file = "pydevd-4.0.0-cp313-cp313-win_amd64.whl", hash = "sha256:96fed6f3767cff4ae69234fdc41c0308fe892d8589683f677e8b1132f01adb47"},
+    {file = "pydevd-4.0.0-cp314-cp314-macosx_14_0_universal2.whl", hash = "sha256:ad0c9e7bb4d912ddddca0a1674cb3f29078ee678d80fd0954d552807326ed8ba"},
+    {file = "pydevd-4.0.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:788a3d0ed32fa45c49760cdbfbbd8051d9ebd82e49d9188df6657be3cd02253a"},
+    {file = "pydevd-4.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9a5ca5485d67439a673223636b8bd4c04692ad0cd0e421c2f5b340a74c6c5906"},
+    {file = "pydevd-4.0.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:baed6c09edc0d81543e80dd30071d6d80d68bcde6cb2735d653fae436052110f"},
+    {file = "pydevd-4.0.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:fe9ff150a29aaeac36c4a17d7d16e6efa1b7a096bba4870f0b172ee7fa693e70"},
+    {file = "pydevd-4.0.0-cp314-cp314-win_amd64.whl", hash = "sha256:03d16907a1490416d345c7a05f1589e97ba624a7bb600d6ac6bb67712f346f23"},
+    {file = "pydevd-4.0.0-cp315-cp315-macosx_14_0_universal2.whl", hash = "sha256:8eb59a0a5a8754a79903091ec5cd352151fa270abd98d3ff862ede82c6e987f7"},
+    {file = "pydevd-4.0.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:796f7cddac2aac8a0a6eab7400637a48702f6850d097408f820397d112f14c12"},
+    {file = "pydevd-4.0.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a1ec7af0ffb924df6793c773d4fa701005e550d685eac927bf111225019f98a9"},
+    {file = "pydevd-4.0.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:59aec9d26976f530bc01497738ccf88142d97eaaff28bc55a04215becd1f5305"},
+    {file = "pydevd-4.0.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:b2a3a687ad184b94d9bb13fb0129078966cd9ee5bb84d4d4abb8abfdbb232733"},
+    {file = "pydevd-4.0.0-cp315-cp315-win_amd64.whl", hash = "sha256:915103be911efe4aa6b9b0cb4282ed0a84d50698ab88220a596517255fe840cd"},
+    {file = "pydevd-4.0.0.tar.gz", hash = "sha256:3f2cc7fb457283567085aa78329edd4989b045b40facac96959e96a610cfae24"},
 ]
 
 [[package]]
@@ -3361,4 +3355,4 @@ sqlcipher = ["sqlcipher3-binary"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "76502fe6780f519d0656881114ac1070171558d038c3746990f653b3a6224980"
+content-hash = "97fc2ea243a7bd8c0fedac521ce4b8321d7d6536c7c3a9f1057ab22ec83ff0e8"
